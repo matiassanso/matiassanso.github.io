@@ -1,1256 +1,294 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Membrillo Analytics | Data Analytics, Business Intelligence e Investigación</title>
-
-  <meta
-    name="description"
-    content="Membrillo Analytics — Data Analytics, Business Intelligence e investigación aplicada para transformar información dispersa en decisiones claras."
-  >
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Membrillo Analytics">
-  <meta
-    property="og:description"
-    content="Data Analytics, Business Intelligence e investigación aplicada."
-  >
-  <meta property="og:type" content="website">
-  <meta
-    property="og:url"
-    content="https://matiassanso.github.io/membrillo-analytics/"
-  >
-  <meta
-    property="og:image"
-    content="https://matiassanso.github.io/membrillo-analytics/logo-membrillo-principal.png"
-  >
-
-  <!-- Fuentes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- CSS general del sitio -->
-  <link rel="stylesheet" href="/assets/css/styles.min.css">
-
-  <!-- =====================================================
-       ESTILOS ESPECÍFICOS DE MEMBRILLO ANALYTICS
-       ===================================================== -->
-
-  <style>
-
-    :root {
-      /* Colores de marca */
-      --negro-membrillo: #000000;
-      --azul-noche: #101C2E;
-      --dorado: #C9A14A;
-      --hueso: #FCFBF8;
-
-      /* Textos */
-      --texto-principal: #FCFBF8;
-      --texto-secundario: rgba(252, 251, 248, 0.70);
-
-      /* Bordes */
-      --borde: rgba(201, 161, 74, 0.22);
-      --borde-suave: rgba(252, 251, 248, 0.08);
-    }
-
-
-    /* =====================================================
-       BASE
-       ===================================================== */
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-
-      background: var(--negro-membrillo);
-      color: var(--texto-principal);
-
-      font-family: "Jost", sans-serif;
-      font-weight: 400;
-
-      line-height: 1.55;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    ::selection {
-      background: var(--dorado);
-      color: var(--negro-membrillo);
-    }
-
-
-    /* =====================================================
-       ACCESIBILIDAD
-       ===================================================== */
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 1rem;
-
-      z-index: 9999;
-    }
-
-    .skip-link:focus {
-      left: 1rem;
-
-      padding: 0.75rem 1rem;
-
-      background: var(--hueso);
-      color: var(--negro-membrillo);
-
-      border-radius: 4px;
-    }
-
-
-    /* =====================================================
-       NAVEGACIÓN
-       ===================================================== */
-
-    .membrillo-nav {
-      position: sticky;
-      top: 0;
-
-      z-index: 1000;
-
-      background: rgba(0, 0, 0, 0.94);
-
-      border-bottom: 1px solid var(--borde-suave);
-
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .membrillo-nav-container {
-      width: min(1100px, calc(100% - 3rem));
-
-      margin: 0 auto;
-      padding: 1rem 0;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      gap: 2rem;
-    }
-
-    .membrillo-nav-brand {
-      color: var(--hueso);
-
-      text-decoration: none;
-
-      font-size: 0.78rem;
-      font-weight: 500;
-
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-
-      transition: color 0.2s ease;
-    }
-
-    .membrillo-nav-brand:hover {
-      color: var(--dorado);
-    }
-
-    .membrillo-nav-links {
-      display: flex;
-      align-items: center;
-
-      gap: 1.75rem;
-
-      margin: 0;
-      padding: 0;
-
-      list-style: none;
-    }
-
-    .membrillo-nav-links a {
-      color: var(--texto-secundario);
-
-      text-decoration: none;
-
-      font-size: 0.72rem;
-      font-weight: 400;
-
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-
-      transition: color 0.2s ease;
-    }
-
-    .membrillo-nav-links a:hover {
-      color: var(--dorado);
-    }
-
-
-    /* =====================================================
-       CONTENEDOR
-       ===================================================== */
-
-    .membrillo-container {
-      width: min(1100px, calc(100% - 3rem));
-
-      margin: 0 auto;
-    }
-
-
-    /* =====================================================
-       HERO
-       ===================================================== */
-
-    .membrillo-hero {
-      min-height: 78vh;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      text-align: center;
-
-      padding: 5rem 0 6rem;
-    }
-
-    .membrillo-logo {
-      display: block;
-
-      width: min(280px, 68vw);
-      height: auto;
-
-      margin: 0 auto 3.25rem;
-
-      object-fit: contain;
-    }
-
-    .membrillo-eyebrow {
-      margin: 0 0 1.25rem;
-
-      color: var(--dorado);
-
-      font-size: 0.7rem;
-      font-weight: 500;
-
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-    }
-
-    .membrillo-hero h1 {
-      margin: 0;
-
-      color: var(--hueso);
-
-      font-family: "Cormorant", serif;
-
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      font-weight: 500;
-
-      line-height: 0.95;
-
-      letter-spacing: -0.025em;
-    }
-
-    .membrillo-hero-subtitle {
-      margin: 1.5rem 0 0;
-
-      color: var(--texto-secundario);
-
-      font-size: clamp(0.8rem, 1.5vw, 0.95rem);
-
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .membrillo-hero-text {
-      max-width: 680px;
-
-      margin: 2rem auto 0;
-
-      color: var(--texto-secundario);
-
-      font-size: 1.02rem;
-
-      line-height: 1.8;
-    }
-
-    .membrillo-hero-line {
-      width: 48px;
-      height: 1px;
-
-      margin: 2.5rem auto 0;
-
-      background: var(--dorado);
-    }
-
-
-    /* =====================================================
-       SECCIONES
-       ===================================================== */
-
-    .membrillo-section {
-      padding: 6rem 0;
-
-      border-top: 1px solid var(--borde-suave);
-    }
-
-    .membrillo-section-header {
-      margin-bottom: 3rem;
-    }
-
-    .membrillo-section-number {
-      display: block;
-
-      margin-bottom: 0.75rem;
-
-      color: var(--dorado);
-
-      font-size: 0.67rem;
-      font-weight: 500;
-
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-    }
-
-    .membrillo-section-title {
-      margin: 0;
-
-      color: var(--hueso);
-
-      font-family: "Cormorant", serif;
-
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 500;
-
-      line-height: 1;
-    }
-
-    .membrillo-section-desc {
-      max-width: 680px;
-
-      margin: 1rem 0 0;
-
-      color: var(--texto-secundario);
-
-      font-size: 0.96rem;
-
-      line-height: 1.7;
-    }
-
-
-    /* =====================================================
-       ESENCIA
-       ===================================================== */
-
-    .membrillo-intro {
-      max-width: 780px;
-    }
-
-    .membrillo-intro-lead {
-      margin: 0;
-
-      color: var(--hueso);
-
-      font-family: "Cormorant", serif;
-
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      font-weight: 500;
-
-      line-height: 1.25;
-    }
-
-    .membrillo-intro p:not(.membrillo-intro-lead) {
-      margin: 1.75rem 0 0;
-
-      color: var(--texto-secundario);
-
-      font-size: 1rem;
-
-      line-height: 1.8;
-    }
-
-
-    /* =====================================================
-       PROYECTOS
-       ===================================================== */
-
-    .membrillo-project {
-      padding: 2.5rem;
-
-      background: var(--azul-noche);
-
-      border: 1px solid var(--borde);
-
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease;
-    }
-
-    .membrillo-project:hover {
-      transform: translateY(-3px);
-
-      border-color: rgba(201, 161, 74, 0.45);
-    }
-
-    .membrillo-project-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-
-      gap: 2rem;
-
-      margin-bottom: 1.5rem;
-    }
-
-    .membrillo-project-title {
-      margin: 0;
-
-      color: var(--hueso);
-
-      font-family: "Cormorant", serif;
-
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      font-weight: 600;
-
-      line-height: 1.1;
-    }
-
-    .membrillo-project-meta {
-      flex-shrink: 0;
-
-      color: var(--dorado);
-
-      font-size: 0.67rem;
-      font-weight: 500;
-
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .membrillo-project-text {
-      max-width: 760px;
-
-      margin: 0;
-
-      color: var(--texto-secundario);
-
-      font-size: 0.98rem;
-
-      line-height: 1.75;
-    }
-
-    .membrillo-tags {
-      display: flex;
-      flex-wrap: wrap;
-
-      gap: 0.55rem;
-
-      margin-top: 1.75rem;
-    }
-
-    .membrillo-tag {
-      display: inline-block;
-
-      padding: 0.4rem 0.7rem;
-
-      border: 1px solid rgba(252, 251, 248, 0.15);
-
-      color: rgba(252, 251, 248, 0.72);
-
-      font-size: 0.66rem;
-
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .membrillo-tag-status {
-      border-color: rgba(201, 161, 74, 0.5);
-
-      color: var(--dorado);
-    }
-
-    .membrillo-project-action {
-      margin-top: 2rem;
-    }
-
-    .membrillo-button {
-      display: inline-flex;
-      align-items: center;
-
-      gap: 0.6rem;
-
-      padding: 0.75rem 1rem;
-
-      border: 1px solid var(--dorado);
-
-      color: var(--dorado);
-      background: transparent;
-
-      text-decoration: none;
-
-      font-size: 0.7rem;
-      font-weight: 500;
-
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-
-      transition:
-        background 0.2s ease,
-        color 0.2s ease;
-    }
-
-    .membrillo-button:hover {
-      background: var(--dorado);
-
-      color: var(--negro-membrillo);
-    }
-
-
-    /* =====================================================
-       ÁREAS DE ENFOQUE
-       ===================================================== */
-
-    .membrillo-focus-grid {
-      display: grid;
-
-      grid-template-columns: repeat(3, 1fr);
-
-      gap: 1px;
-
-      background: rgba(252, 251, 248, 0.10);
-
-      border: 1px solid rgba(252, 251, 248, 0.10);
-    }
-
-    .membrillo-focus-card {
-      min-height: 220px;
-
-      padding: 2rem;
-
-      background: var(--negro-membrillo);
-    }
-
-    .membrillo-focus-number {
-      display: block;
-
-      margin-bottom: 2rem;
-
-      color: var(--dorado);
-
-      font-size: 0.67rem;
-
-      letter-spacing: 0.18em;
-    }
-
-    .membrillo-focus-card h3 {
-      margin: 0 0 1rem;
-
-      color: var(--hueso);
-
-      font-family: "Cormorant", serif;
-
-      font-size: 1.8rem;
-      font-weight: 600;
-
-      line-height: 1.1;
-    }
-
-    .membrillo-focus-card p {
-      margin: 0;
-
-      color: var(--texto-secundario);
-
-      font-size: 0.88rem;
-
-      line-height: 1.7;
-    }
-
-
-    /* =====================================================
-       CONTACTO
-       ===================================================== */
-
-    .membrillo-contact {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-
-      gap: 3rem;
-    }
-
-    .membrillo-contact-text {
-      max-width: 650px;
-    }
-
-    .membrillo-contact-text h2 {
-      margin: 0;
-
-      color: var(--hueso);
-
-      font-family: "Cormorant", serif;
-
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 500;
-
-      line-height: 1;
-    }
-
-    .membrillo-contact-text p {
-      margin: 1.5rem 0 0;
-
-      color: var(--texto-secundario);
-
-      line-height: 1.7;
-    }
-
-    .membrillo-contact-links {
-      display: flex;
-      flex-wrap: wrap;
-
-      gap: 1rem;
-    }
-
-    .membrillo-contact-link {
-      color: var(--hueso);
-
-      text-decoration: none;
-
-      font-size: 0.7rem;
-
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-
-      transition: color 0.2s ease;
-    }
-
-    .membrillo-contact-link:hover {
-      color: var(--dorado);
-    }
-
-
-    /* =====================================================
-       FOOTER
-       ===================================================== */
-
-    .membrillo-footer {
-      padding: 2rem 0 3rem;
-
-      border-top: 1px solid var(--borde-suave);
-
-      color: rgba(252, 251, 248, 0.45);
-
-      font-size: 0.68rem;
-
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .membrillo-footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      gap: 1rem;
-    }
-
-    .membrillo-footer p {
-      margin: 0;
-    }
-
-
-    /* =====================================================
-       RESPONSIVE
-       ===================================================== */
-
-    @media (max-width: 800px) {
-
-      .membrillo-nav-container {
-        width: calc(100% - 2rem);
-      }
-
-      .membrillo-nav-links {
-        gap: 0.9rem;
-      }
-
-      .membrillo-nav-links a {
-        font-size: 0.62rem;
-      }
-
-      .membrillo-container {
-        width: calc(100% - 2rem);
-      }
-
-      .membrillo-hero {
-        min-height: auto;
-
-        padding: 4rem 0 5rem;
-      }
-
-      .membrillo-logo {
-        width: min(240px, 72vw);
-
-        margin-bottom: 2.75rem;
-      }
-
-      .membrillo-section {
-        padding: 4.5rem 0;
-      }
-
-      .membrillo-focus-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .membrillo-project {
-        padding: 1.75rem;
-      }
-
-      .membrillo-project-header {
-        flex-direction: column;
-
-        gap: 0.75rem;
-      }
-
-      .membrillo-contact {
-        flex-direction: column;
-
-        align-items: flex-start;
-      }
-
-      .membrillo-footer-inner {
-        flex-direction: column;
-
-        align-items: flex-start;
-      }
-    }
-
-
-    @media (max-width: 520px) {
-
-      .membrillo-nav {
-        position: relative;
-      }
-
-      .membrillo-nav-container {
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 0.75rem;
-      }
-
-      .membrillo-nav-links {
-        flex-wrap: wrap;
-      }
-
-      .membrillo-hero-subtitle {
-        line-height: 1.6;
-      }
-
-      .membrillo-project {
-        padding: 1.5rem;
-      }
-
-      .membrillo-focus-card {
-        min-height: auto;
-      }
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membrillo Analytics — Datos para comprender, análisis para decidir</title>
+<meta name="description" content="Membrillo Analytics, una unidad de Membrillo Studio. Data Analytics, Business Intelligence e Investigación Aplicada para pymes, bodegas, empresas regionales e instituciones de San Juan y Cuyo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#07080A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Membrillo Analytics — Data & Inteligencia">
+<meta property="og:description" content="Datos para comprender, análisis para decidir.">
+<meta property="og:image" content="https://matiassanso.github.io/membrillo-analytics/logo-membrillo-principal.png">
+<link rel="icon" href="logo-membrillo-principal.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#07080A; --noche:#101C2E; --oro:#C9A14A; --hueso:#FCFBF8;
+  --arena:#E4E0D6; --sec:#3E516B; --ctx:#B7B3AA; --pos:#3D6352; --alerta:#9E473E;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:400;line-height:1.55;background:var(--hueso);color:var(--noche);font-size:1.0625rem;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--oro);color:var(--negro);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:0}
+.wrap{width:min(72rem,100% - 3rem);margin-inline:auto}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:.75rem;letter-spacing:.27em;text-transform:uppercase;color:var(--oro)}
+.light .eyebrow{color:#8a6a22}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin:.6rem 0 1.2rem}
+h3{font-size:1.6rem;font-weight:600}
+p{text-wrap:pretty;max-width:62ch}
+.rule{width:3.5rem;height:2px;background:var(--oro);border:0;margin:1.5rem 0}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.dark{background:var(--negro);color:var(--hueso)}
+.noche{background:var(--noche);color:var(--hueso)}
+.dark p,.noche p{color:#d9d6cf}
+
+/* header */
+.top{background:var(--negro);color:var(--hueso);border-bottom:1px solid rgba(201,161,74,.25)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;gap:1rem;flex-wrap:wrap}
+.top nav{display:flex;gap:1.6rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.top nav a{text-decoration:none;color:#d9d6cf}
+.top nav a:hover{color:var(--oro)}
+.sig{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ctx)}
+
+/* hero */
+.hero{padding:clamp(4rem,10vw,8rem) 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);margin:1.2rem 0 0}
+.tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--oro)}
+.hero .logo{width:min(26rem,100%);margin-inline:auto;mix-blend-mode:lighten}
+.lines{margin-top:1.5rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ctx)}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:500;border:1px solid var(--oro);transition:background .2s,color .2s}
+.btn.pri{background:var(--oro);color:var(--negro)}
+.btn.pri:hover{background:transparent;color:var(--oro)}
+.btn.sec{color:var(--oro)}
+.btn.sec:hover{background:var(--oro);color:var(--negro)}
+
+/* manifesto */
+.manifesto h2{font-size:clamp(2rem,5vw,3.6rem);max-width:20ch}
+.manifesto .quince{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ctx);margin-top:2rem}
+
+/* two col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.two p+p{margin-top:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.chips li{list-style:none;border:1px solid var(--arena);padding:.35rem .9rem;font-size:.8rem;letter-spacing:.08em;background:#fff}
+
+/* values */
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.val{border:1px solid var(--arena);background:#fff;padding:1.6rem;border-top:2px solid var(--oro)}
+.val .n{font-family:var(--serif);color:var(--oro);font-size:1.6rem}
+.val h3{font-size:1.35rem;margin:.4rem 0 .6rem}
+.val p{font-size:.95rem}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.card{border:1px solid rgba(201,161,74,.35);padding:2rem;background:rgba(7,8,10,.35)}
+.card .n{font-family:var(--serif);font-size:2.6rem;color:var(--oro);line-height:1}
+.card .sub{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ctx);margin:.4rem 0 1rem}
+.card h4{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);margin:1.4rem 0 .5rem;font-weight:500}
+.card ul{padding-left:1.1rem;color:#d9d6cf;font-size:.95rem}
+.card li{margin:.25rem 0}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.5rem;border:1px solid var(--arena)}
+.step{padding:1.6rem;border-right:1px solid var(--arena);background:#fff}
+.step:last-child{border-right:0}
+.step .k{font-size:.72rem;letter-spacing:.24em;color:var(--oro);font-weight:500}
+.step h3{font-size:1.4rem;margin:.4rem 0 .5rem}
+.step p{font-size:.92rem}
+
+/* dataviz */
+.viz{margin-top:3rem;border:1px solid var(--arena);background:#fff;padding:2rem}
+.viz h3{font-size:1.5rem}
+.viz .meta{font-size:.8rem;color:#6b6a66;margin:.25rem 0 1.4rem}
+.bar{display:grid;grid-template-columns:8rem 1fr 3.5rem;gap:1rem;align-items:center;margin:.55rem 0;font-size:.9rem}
+.bar i{display:block;height:1.1rem;background:var(--noche)}
+.bar.focus i{background:var(--oro)}
+.bar b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:.72rem;color:#6b6a66;margin-top:1.2rem}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.contact dl{display:grid;gap:1.2rem}
+.contact dt{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--oro)}
+.contact dd{font-family:var(--serif);font-size:1.4rem}
+.contact a{text-decoration:none;border-bottom:1px solid var(--oro)}
+
+footer{background:var(--negro);color:var(--ctx);padding:2rem 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(201,161,74,.25)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--oro)}
+
+@media(max-width:60rem){
+  .hero .wrap,.two,.contact .wrap{grid-template-columns:1fr}
+  .vals,.svc{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:1px solid var(--arena)}
+  .hero .logo{order:-1;width:min(16rem,70%);margin-inline:0}
+}
+@media(max-width:40rem){
+  .vals,.svc,.steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--arena)}
+  .step:last-child{border-bottom:0}
+  .top nav{display:none}
+  .bar{grid-template-columns:5.5rem 1fr 3rem;gap:.6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-
-
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- =====================================================
-       ACCESIBILIDAD
-       ===================================================== -->
+<header class="top">
+  <div class="wrap">
+    <span class="sig">Una unidad de Membrillo Studio</span>
+    <nav aria-label="Principal">
+      <a href="#proposito">Propósito</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Método</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
 
-  <a class="skip-link" href="#main">
-    Saltar al contenido
-  </a>
+<main id="contenido">
+<section class="dark hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Data &amp; Inteligencia</p>
+      <h1>Membrillo Analytics</h1>
+      <hr class="rule">
+      <p class="tag">Datos para comprender, análisis para decidir.</p>
+      <p class="lines">Data Analytics · Business Intelligence · Investigación Aplicada</p>
+      <div class="btns">
+        <a class="btn pri" href="#servicios">Ver servicios</a>
+        <a class="btn sec" href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <img class="logo" src="logo-membrillo-principal.png" width="1254" height="1254" alt="Logo de Membrillo Analytics" fetchpriority="high" decoding="async">
+  </div>
+</section>
 
+<section class="noche manifesto" aria-labelledby="manifiesto">
+  <div class="wrap">
+    <p class="eyebrow">Manifiesto</p>
+    <h2 id="manifiesto">Membrillo Analytics nace para transformar datos en decisiones.</h2>
+    <p>Como el membrillo, el buen análisis madura despacio: requiere calma, método y rigor. Trabajamos con sobriedad y precisión para que la información deje de ser ruido y pase a ser criterio.</p>
+    <p class="quince">San Juan, Argentina</p>
+  </div>
+</section>
 
-  <!-- =====================================================
-       NAVEGACIÓN
-       ===================================================== -->
-
-  <nav
-    class="membrillo-nav"
-    aria-label="Navegación de Membrillo Analytics"
-  >
-
-    <div class="membrillo-nav-container">
-
-      <a
-        href="/"
-        class="membrillo-nav-brand"
-      >
-        ← Matías Sansó
-      </a>
-
-
-      <ul class="membrillo-nav-links">
-
-        <li>
-          <a href="#proyectos">
-            Proyectos
-          </a>
-        </li>
-
-        <li>
-          <a href="#enfoque">
-            Enfoque
-          </a>
-        </li>
-
-        <li>
-          <a href="#contacto">
-            Contacto
-          </a>
-        </li>
-
+<section id="proposito" class="light" aria-labelledby="prop">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Propósito</p>
+      <h2 id="prop">Inteligencia de datos al alcance de quienes producen en la región.</h2>
+      <p>Acercamos la inteligencia de datos a pymes, bodegas, empresas regionales e instituciones, con un lenguaje claro y entregables que se pueden usar para decidir.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Diferencial</p>
+      <h2>Territorio + datos.</h2>
+      <p>Combinamos fuentes oficiales, scraping de mercado y NLP de reseñas con un conocimiento real del contexto productivo de San Juan y Cuyo.</p>
+      <ul class="chips" aria-label="Sectores">
+        <li>Enoturismo</li><li>Olivicultura</li><li>Minería</li><li>Turismo</li><li>Servicios profesionales</li>
       </ul>
+    </div>
+  </div>
+</section>
 
+<section class="light" style="padding-top:0" aria-labelledby="valores">
+  <div class="wrap">
+    <p class="eyebrow">Valores</p>
+    <h2 id="valores">Cómo trabajamos.</h2>
+    <div class="vals">
+      <article class="val"><span class="n">I</span><h3>Rigor metodológico</h3><p>Cada hallazgo se apoya en fuentes verificables y procesos reproducibles.</p></article>
+      <article class="val"><span class="n">II</span><h3>Claridad ejecutiva</h3><p>Informes y tableros pensados para quien decide, sin ruido ni adornos.</p></article>
+      <article class="val"><span class="n">III</span><h3>Inteligencia territorial</h3><p>Datos leídos desde la realidad productiva de San Juan y Cuyo.</p></article>
+      <article class="val"><span class="n">IV</span><h3>Calma y sobriedad</h3><p>Comunicación precisa, sin exageraciones ni promesas vacías.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="dark" aria-labelledby="serv">
+  <div class="wrap">
+    <p class="eyebrow">Líneas de servicio</p>
+    <h2 id="serv">Tres formas de trabajar con datos.</h2>
+    <div class="svc">
+      <article class="card">
+        <span class="n">01</span>
+        <h3>Diagnóstico</h3>
+        <p class="sub">Data Analytics &amp; Auditoría</p>
+        <p>Ordenamos y auditamos la información de tu organización para entender dónde estás parado.</p>
+        <h4>Entregables</h4>
+        <ul><li>Dataset curado</li><li>Diagnóstico ejecutivo en PDF</li><li>Matriz de oportunidades</li></ul>
+      </article>
+      <article class="card">
+        <span class="n">02</span>
+        <h3>Seguimiento</h3>
+        <p class="sub">Business Intelligence</p>
+        <p>Tableros vivos para monitorear indicadores y sostener decisiones en el tiempo.</p>
+        <h4>Entregables</h4>
+        <ul><li>Dashboards en Power BI / Looker Studio</li><li>Diccionario de KPIs</li><li>Revisión mensual</li></ul>
+      </article>
+      <article class="card">
+        <span class="n">03</span>
+        <h3>Investigación</h3>
+        <p class="sub">Inteligencia Territorial</p>
+        <p>Estudios aplicados sobre sectores regionales con fuentes como INDEC, Turismo y PBG.</p>
+        <h4>Entregables</h4>
+        <ul><li>Informe Data Story (12–18 págs.)</li><li>Presentación ejecutiva</li><li>Tablero complementario</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" class="light" aria-labelledby="met">
+  <div class="wrap">
+    <p class="eyebrow">Metodología Data Story</p>
+    <h2 id="met">De los datos a la acción, en cuatro pasos.</h2>
+    <div class="steps">
+      <div class="step"><span class="k">01</span><h3>Contexto</h3><p>Qué se decide y con qué información contamos.</p></div>
+      <div class="step"><span class="k">02</span><h3>Hallazgos</h3><p>Lo que muestran los datos, con fuente y período.</p></div>
+      <div class="step"><span class="k">03</span><h3>Implicancias</h3><p>Qué significan para la organización.</p></div>
+      <div class="step"><span class="k">04</span><h3>Acciones</h3><p>Qué hacer, en qué orden y cómo medirlo.</p></div>
     </div>
 
-  </nav>
-
-
-  <main id="main">
-
-
-    <!-- =====================================================
-         HERO
-         ===================================================== -->
-
-    <header class="membrillo-hero">
-
-      <div class="membrillo-container">
-
-        <img
-          src="logo-membrillo-principal.png"
-          alt="Membrillo Analytics"
-          class="membrillo-logo"
-          width="520"
-          height="360"
-        >
-
-
-        <p class="membrillo-eyebrow">
-          Data · Análisis · Investigación
-        </p>
-
-
-        <h1>
-          Membrillo Analytics
-        </h1>
-
-
-        <p class="membrillo-hero-subtitle">
-          Business Intelligence · Data Analytics · Investigación aplicada
-        </p>
-
-
-        <p class="membrillo-hero-text">
-          Transformamos información dispersa en análisis que permiten
-          comprender una situación, detectar patrones y tomar decisiones
-          con fundamento.
-        </p>
-
-
-        <div
-          class="membrillo-hero-line"
-          aria-hidden="true"
-        ></div>
-
-      </div>
-
-    </header>
-
-
-    <!-- =====================================================
-         ESENCIA
-         ===================================================== -->
-
-    <section
-      class="membrillo-section"
-      aria-labelledby="esencia-title"
-    >
-
-      <div class="membrillo-container">
-
-        <div class="membrillo-section-header">
-
-          <span class="membrillo-section-number">
-            01 · Esencia
-          </span>
-
-          <h2
-            id="esencia-title"
-            class="membrillo-section-title"
-          >
-            Datos para comprender.
-          </h2>
-
-        </div>
-
-
-        <div class="membrillo-intro">
-
-          <p class="membrillo-intro-lead">
-            Análisis para decidir.
-          </p>
-
-
-          <p>
-            Membrillo Analytics trabaja con datos e información que ya
-            existen, pero que todavía no fueron ordenados, cruzados o
-            interpretados de manera útil.
-          </p>
-
-
-          <p>
-            El enfoque combina análisis cuantitativo, Business Intelligence
-            e investigación aplicada para transformar información dispersa
-            en conocimiento que pueda utilizarse para comprender una
-            situación y fundamentar una decisión.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         PROYECTOS
-         ===================================================== -->
-
-    <section
-      id="proyectos"
-      class="membrillo-section"
-      aria-labelledby="proyectos-title"
-    >
-
-      <div class="membrillo-container">
-
-        <div class="membrillo-section-header">
-
-          <span class="membrillo-section-number">
-            02 · Proyectos
-          </span>
-
-
-          <h2
-            id="proyectos-title"
-            class="membrillo-section-title"
-          >
-            Análisis aplicado.
-          </h2>
-
-
-          <p class="membrillo-section-desc">
-            Casos de estudio y proyectos desarrollados para convertir
-            información pública y datos cuantitativos en conocimiento
-            utilizable.
-          </p>
-
-        </div>
-
-
-        <!-- =================================================
-             PROYECTO ACTUAL
-             ================================================= -->
-
-        <article class="membrillo-project">
-
-          <div class="membrillo-project-header">
-
-            <h3 class="membrillo-project-title">
-              Análisis Comparativo de Bodegas de Pocito
-            </h3>
-
-
-            <span class="membrillo-project-meta">
-              Membrillo Analytics
-            </span>
-
-          </div>
-
-
-          <p class="membrillo-project-text">
-            Análisis comparativo de bodegas locales mediante recolección,
-            procesamiento e interpretación de datos públicos. El proyecto
-            explora información de reputación y percepción para construir
-            una lectura comparativa del sector.
-          </p>
-
-
-          <div class="membrillo-tags">
-
-            <span class="membrillo-tag">
-              Python
-            </span>
-
-            <span class="membrillo-tag">
-              NLP / Scraping
-            </span>
-
-            <span class="membrillo-tag">
-              Business Intelligence
-            </span>
-
-            <span class="membrillo-tag membrillo-tag-status">
-              En desarrollo
-            </span>
-
-          </div>
-
-
-          <div class="membrillo-project-action">
-
-            <a
-              href="https://github.com/matiassanso/analisis-presencia-digital-bodegas"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="membrillo-button"
-            >
-              Ver repositorio GitHub →
-            </a>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         ENFOQUE
-         ===================================================== -->
-
-    <section
-      id="enfoque"
-      class="membrillo-section"
-      aria-labelledby="enfoque-title"
-    >
-
-      <div class="membrillo-container">
-
-        <div class="membrillo-section-header">
-
-          <span class="membrillo-section-number">
-            03 · Enfoque
-          </span>
-
-
-          <h2
-            id="enfoque-title"
-            class="membrillo-section-title"
-          >
-            Áreas de trabajo.
-          </h2>
-
-
-          <p class="membrillo-section-desc">
-            Un mismo enfoque analítico aplicado a distintos problemas.
-          </p>
-
-        </div>
-
-
-        <div class="membrillo-focus-grid">
-
-
-          <!-- Área 01 -->
-
-          <article class="membrillo-focus-card">
-
-            <span class="membrillo-focus-number">
-              01
-            </span>
-
-
-            <h3>
-              Business Intelligence & Analytics
-            </h3>
-
-
-            <p>
-              Modelado de datos, métricas descriptivas, automatización de
-              reportes y construcción de tableros para facilitar la lectura
-              de información.
-            </p>
-
-          </article>
-
-
-          <!-- Área 02 -->
-
-          <article class="membrillo-focus-card">
-
-            <span class="membrillo-focus-number">
-              02
-            </span>
-
-
-            <h3>
-              Investigación aplicada
-            </h3>
-
-
-            <p>
-              Recolección, organización y análisis de información pública
-              y fuentes no estructuradas para responder preguntas concretas.
-            </p>
-
-          </article>
-
-
-          <!-- Área 03 -->
-
-          <article class="membrillo-focus-card">
-
-            <span class="membrillo-focus-number">
-              03
-            </span>
-
-
-            <h3>
-              Contexto económico
-            </h3>
-
-
-            <p>
-              Cruce de información cuantitativa con contexto histórico,
-              territorial y económico para comprender mejor los fenómenos
-              analizados.
-            </p>
-
-          </article>
-
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         CONTACTO
-         ===================================================== -->
-
-    <section
-      id="contacto"
-      class="membrillo-section"
-      aria-labelledby="contacto-title"
-    >
-
-      <div class="membrillo-container">
-
-        <div class="membrillo-contact">
-
-
-          <div class="membrillo-contact-text">
-
-            <span class="membrillo-section-number">
-              04 · Contacto
-            </span>
-
-
-            <h2 id="contacto-title">
-              Hablemos.
-            </h2>
-
-
-            <p>
-              Para proyectos de análisis, investigación aplicada,
-              Business Intelligence o colaboración profesional.
-            </p>
-
-          </div>
-
-
-          <div class="membrillo-contact-links">
-
-            <a
-              href="mailto:matysanso98@gmail.com"
-              class="membrillo-contact-link"
-            >
-              Email →
-            </a>
-
-
-            <a
-              href="https://www.linkedin.com/in/matiassansoc"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="membrillo-contact-link"
-            >
-              LinkedIn →
-            </a>
-
-
-            <a
-              href="https://github.com/matiassanso"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="membrillo-contact-link"
-            >
-              GitHub →
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-  </main>
-
-
-  <!-- =====================================================
-       FOOTER
-       ===================================================== -->
-
-  <footer class="membrillo-footer">
-
-    <div class="membrillo-container">
-
-      <div class="membrillo-footer-inner">
-
-        <p>
-          © 2026 Membrillo Analytics · Matías Sansó
-        </p>
-
-
-        <p>
-          Datos para comprender. Análisis para decidir.
-        </p>
-
-      </div>
-
+    <figure class="viz">
+      <h3>El turismo concentra la mayor parte de las consultas</h3>
+      <p class="meta">Ejemplo ilustrativo · participación por tema, %</p>
+      <div class="bar focus"><span>Turismo</span><i style="width:68%"></i><b>68%</b></div>
+      <div class="bar"><span>Gastronomía</span><i style="width:41%"></i><b>41%</b></div>
+      <div class="bar"><span>Alojamiento</span><i style="width:29%"></i><b>29%</b></div>
+      <div class="bar"><span>Transporte</span><i style="width:14%"></i><b>14%</b></div>
+      <figcaption class="note">Datos de ejemplo para ilustrar el estilo de visualización de la marca. No corresponden a un cliente real.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="contacto" class="noche contact" aria-labelledby="cont">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2 id="cont">Conversemos sobre tus datos.</h2>
+      <p>Contanos qué necesitás decidir y vemos juntos cuál es la mejor forma de abordarlo.</p>
+      <div class="btns"><a class="btn pri" href="mailto:matysanso98@gmail.com?subject=Membrillo%20Analytics">Escribir un mensaje</a></div>
     </div>
+    <dl>
+      <div><dt>Founder</dt><dd>Matías Sansó</dd></div>
+      <div><dt>Instagram</dt><dd>@membrilloanalytics</dd></div>
+      <div><dt>Ubicación</dt><dd>San Juan, Argentina</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
 
-  </footer>
-
-
+<footer>
+  <div class="wrap">
+    <span>Membrillo Analytics · Una unidad de Membrillo Studio · 2026</span>
+    <a href="https://matiassanso.github.io/">← Volver a matiassanso.github.io</a>
+  </div>
+</footer>
 </body>
 </html>
