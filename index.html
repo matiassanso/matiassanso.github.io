@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matías Sansó | Historia, Datos & Geopolítica</title>
-  <meta name="description" content="Matías Sansó — Historia, análisis de datos y geopolítica. Ensayos, proyectos y recursos profesionales desde San Juan, Argentina.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (_) {}
+  </script>
+
+  <title>Matías Sansó | Historia, Datos &amp; Geopolítica</title>
+  <meta name="description" content="Matías Sansó — Historia, análisis de datos y geopolítica. Ensayos, proyectos, CV y recursos profesionales desde San Juan, Argentina.">
 
   <!-- Social / SEO -->
-  <meta property="og:title" content="Matías Sansó | Historia, Datos & Geopolítica">
+  <meta property="og:title" content="Matías Sansó | Historia, Datos &amp; Geopolítica">
   <meta property="og:description" content="Ensayos y proyectos sobre historia económica, recursos estratégicos y análisis cuantitativo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://matiassanso.github.io/">
-  <meta property="og:image" content="https://matiassanso.github.io/assets/images/fotoprofesional.jpeg">
+  <meta property="og:image" content="https://matiassanso.github.io/assets/images/fotoprofesional.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/styles.min.css">
 </head>
@@ -27,190 +35,512 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <nav aria-label="Navegación principal">
-    <div class="nav-container container">
-      <a href="#" class="nav-brand">Matías Sansó</a>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <div class="container nav-container">
+      <a href="#sobre-mi" class="nav-brand">Matías Sansó<span>.</span></a>
 
-      <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menú">
-        ☰
-      </button>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#articulos">Artículos</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#voluntariado">Voluntariado</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#articulos">Artículos</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#cv">Formación</a></li>
-        <li><a href="#voluntariado">Voluntariado</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="themeToggle" title="Cambiar tema">
+            <span class="theme-opt-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+              </svg>
+              <span class="sr-only">Cambiar a tema oscuro</span>
+            </span>
+            <span class="theme-opt-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Cambiar a tema claro</span>
+            </span>
+          </button>
+
+          <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <main id="main" role="main" class="container">
-<header id="sobre-mi">
-  <img
-    src="/assets/images/fotoprofesional.jpg"
-    alt="Foto profesional de Matías Sansó"
-    class="profile-img"
-    loading="lazy"
-    width="125"
-    height="125"
-    onerror="this.onerror=null; this.src='/assets/images/foto-placeholder.svg'"
-  >
+  <main id="main">
+    <!-- Hero -->
+    <header id="sobre-mi" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>San Juan, Argentina</span>
+            </div>
 
-  <div class="hero-content">
-    <h1>Matías Sansó</h1>
-    <div class="headline">Historia · Data Analytics · Geopolítica · Recursos Estratégicos</div>
-    <p class="hero-text">
-      Estudiante avanzado de Historia en la UNSJ enfocado en la intersección entre narrativa histórica y análisis cuantitativo. Especial interés en historia económica, recursos estratégicos y geopolítica.
-    </p>
-  </div>
-</header>
-    <section id="articulos" aria-labelledby="articulos-title">
-      <h2 id="articulos-title" class="section-title">Artículos y Publicaciones</h2>
+            <h1>Matías Sansó</h1>
+            <p class="headline">Historia · Data Analytics · Geopolítica · Recursos Estratégicos</p>
+            <p class="hero-text">
+              Estudiante avanzado de Historia en la UNSJ enfocado en la intersección entre narrativa histórica y análisis cuantitativo. Especial interés en historia económica, recursos estratégicos y geopolítica.
+            </p>
 
-      <p class="section-desc">Ensayos y artículos que integran contexto histórico y análisis cuantitativo.</p>
+            <div class="hero-cta">
+              <a href="https://substack.com/@matiassanso" target="_blank" rel="noopener noreferrer" class="btn">
+                <span>Leer en Substack</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#cv" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>Ver CV</span>
+              </a>
+              <a href="#contacto" class="btn btn-ghost">Contacto</a>
+            </div>
+          </div>
 
-      <div class="substack-box" role="region" aria-label="Newsletter en Substack">
-        <div>
-          <strong>Newsletter en Substack</strong>
-          <p>Análisis sobre astropolítica, historia económica, relaciones internacionales y recursos estratégicos.</p>
+          <div class="hero-media">
+            <div class="portrait-frame">
+              <div class="portrait-crop">
+                <img
+                  src="/assets/images/fotoprofesional.jpg"
+                  alt="Foto profesional de Matías Sansó"
+                  class="profile-img"
+                  fetchpriority="high"
+                  width="268"
+                  height="335"
+                  onerror="this.onerror=null; this.src='/assets/images/foto-placeholder.svg'"
+                >
+              </div>
+            </div>
+          </div>
         </div>
 
-        <a href="https://substack.com/@matiassanso" target="_blank" rel="noopener noreferrer" class="btn">Leer en Substack →</a>
+        <div class="pillars" aria-label="Áreas de enfoque">
+          <div class="pillar">
+            <span class="pillar-index">01</span>
+            <h2 class="pillar-title">Historia Económica</h2>
+            <p class="pillar-desc">Contexto histórico regional, minería y procesos económicos de largo plazo.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-index">02</span>
+            <h2 class="pillar-title">Data Analytics</h2>
+            <p class="pillar-desc">Estadística descriptiva, SQL, limpieza y visualización de datos aplicada.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-index">03</span>
+            <h2 class="pillar-title">Geopolítica &amp; Recursos</h2>
+            <p class="pillar-desc">Astropolítica, relaciones internacionales y recursos estratégicos globales.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 · Artículos y Publicaciones -->
+    <section id="articulos" class="band band--alt" aria-labelledby="articulos-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 · Publicaciones</span>
+          <h2 id="articulos-title" class="section-title">Artículos y Publicaciones</h2>
+          <p class="section-desc">Ensayos y artículos que integran contexto histórico y análisis cuantitativo.</p>
+        </div>
+
+        <div class="spotlight-card reveal" role="region" aria-label="Newsletter en Substack">
+          <div>
+            <div class="spotlight-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              </svg>
+              <span>Publicación periódica</span>
+            </div>
+            <h3 class="spotlight-title">Newsletter en Substack</h3>
+            <p class="spotlight-text">
+              Análisis sobre astropolítica, historia económica, relaciones internacionales y recursos estratégicos, combinando fuentes históricas y datos.
+            </p>
+            <div class="spotlight-topics">
+              <span class="spotlight-topic">Astropolítica</span>
+              <span class="spotlight-topic">Historia Económica</span>
+              <span class="spotlight-topic">Relaciones Internacionales</span>
+              <span class="spotlight-topic">Recursos Estratégicos</span>
+            </div>
+          </div>
+
+          <div class="spotlight-action">
+            <a href="https://substack.com/@matiassanso" target="_blank" rel="noopener noreferrer" class="btn">
+              <span>Leer en Substack</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <span class="spotlight-note">substack.com/@matiassanso</span>
+          </div>
+        </div>
       </div>
     </section>
-<!-- ... fin de <section id="articulos"> ... -->
 
-    <section id="proyectos" aria-labelledby="proyectos-title">
-      <h2 id="proyectos-title" class="section-title">Proyectos</h2>
-      <p class="section-desc">Iniciativas de análisis, investigación aplicada y desarrollo profesional.</p>
-      <div class="grid">
+    <!-- 02 · Proyectos (Espacio preparado para agregar futuros proyectos) -->
+    <section id="proyectos" class="band" aria-labelledby="proyectos-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 · Portfolio</span>
+          <h2 id="proyectos-title" class="section-title">Proyectos</h2>
+          <p class="section-desc">Iniciativas de análisis de datos, investigación aplicada y visualización.</p>
+        </div>
 
-        <div class="card" role="article" aria-label="Membrillo Analytics">
-          <div class="card-header">
-            <span class="card-title">Membrillo Analytics</span>
-            <span class="card-meta">Data Analytics · BI</span>
+        <div class="grid">
+          <!--
+            PARA AGREGAR OTRO PROYECTO: duplicá un <article class="card"> con título, rol, descripción, tags y enlace.
+            Para activar Brima Studio, reemplazá el <span class="btn btn-disabled"> por un <a class="btn btn-secondary" href="URL">.
+          -->
+          <article class="card reveal" aria-label="Membrillo Analytics">
+            <div class="card-header">
+              <h3 class="card-title">Membrillo Analytics</h3>
+              <span class="card-meta">Founder</span>
+            </div>
+            <p class="card-text">
+              Consultora orientada a transformar datos e información dispersa en decisiones estratégicas mediante Data Analytics, Business Intelligence y gestión digital complementaria.
+            </p>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag">Data Analytics</span>
+                <span class="tag">Business Intelligence</span>
+                <span class="tag status">En desarrollo</span>
+              </div>
+              <a href="/membrillo-analytics/" class="btn btn-secondary">
+                <span>Ver Membrillo Analytics</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="card reveal" aria-label="Brima Studio">
+            <div class="card-header">
+              <h3 class="card-title">Brima Studio</h3>
+              <span class="card-meta">Co-founder</span>
+            </div>
+            <p class="card-text">
+              Estudio del que soy cofundador. Próximamente más información y enlace al sitio.
+            </p>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag status">Próximamente</span>
+              </div>
+              <span class="btn btn-disabled" aria-disabled="true">Sitio en preparación</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Formación -->
+    <section id="formacion" class="band band--alt" aria-labelledby="formacion-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 · Trayectoria</span>
+          <h2 id="formacion-title" class="section-title">Formación</h2>
+          <p class="section-desc">Formación académica de base, certificaciones analíticas y desarrollo profesional.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <h3 class="timeline-role">Profesorado y Licenciatura en Historia</h3>
+              <span class="timeline-status">En curso · Avanzado</span>
+            </div>
+            <div class="timeline-org">Universidad Nacional de San Juan (UNSJ)</div>
+            <p class="timeline-detail">4 materias para el Profesorado · 10 materias para la Licenciatura</p>
+            <p class="timeline-desc">Foco en historia regional, minería, historia económica y relaciones internacionales.</p>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <h3 class="timeline-role">Certificación Profesional en Análisis de Datos</h3>
+              <span class="timeline-status">En curso</span>
+            </div>
+            <div class="timeline-org">Google / Coursera — Beca Fundación Compromiso</div>
+            <p class="timeline-desc">Estadística descriptiva, SQL, hojas de cálculo avanzadas, limpieza y visualización de datos.</p>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <h3 class="timeline-role">Community Manager y Publicidad</h3>
+              <span class="timeline-status timeline-status--done">Finalizado</span>
+            </div>
+            <div class="timeline-org">Coderhouse</div>
+            <p class="timeline-desc">Manejo de redes sociales, Meta Ads y Google Ads.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · CV -->
+    <section id="cv" class="band" aria-labelledby="cv-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 · Hoja de vida</span>
+          <h2 id="cv-title" class="section-title">CV</h2>
+          <p class="section-desc">Resumen profesional descargable con formación, experiencia y competencias.</p>
+        </div>
+
+        <div class="cv-card reveal">
+          <div class="cv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
           </div>
-          <p class="card-text">
-            Consultora orientada a transformar datos e información dispersa en decisiones estratégicas mediante Data Analytics, Business Intelligence y gestión digital complementaria.
-          </p>
-          <div class="tags">
-            <span class="tag">Data Analytics</span>
-            <span class="tag">Business Intelligence</span>
-            <span class="tag status">En desarrollo</span>
+
+          <div class="cv-info">
+            <h3 class="cv-title">Curriculum Vitae — Matías Sansó</h3>
+            <p class="cv-meta">
+              Historia (UNSJ) · Análisis de Datos · Geopolítica &amp; Recursos Estratégicos · San Juan, Argentina.
+            </p>
+            <span class="cv-status-note">Archivo PDF próximamente disponible para descarga directa.</span>
           </div>
-          <div style="margin-top: 1.25rem;">
-            <a href="/membrillo-analytics/" class="btn">
-              Ver Membrillo Analytics →
+
+          <div class="cv-actions">
+            <!--
+              CUANDO CARGUES TU CV EN PDF:
+              1. Guardá el archivo en /assets/cv/Matias-Sanso-CV.pdf
+              2. Reemplazá el <span class="btn btn-disabled"> de abajo por:
+                 <a href="/assets/cv/Matias-Sanso-CV.pdf" target="_blank" rel="noopener noreferrer" download class="btn">Descargar CV (PDF)</a>
+            -->
+            <span class="btn btn-disabled" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>CV en preparación</span>
+            </span>
+
+            <a href="https://www.linkedin.com/in/matiassansoc" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>Ver LinkedIn</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
             </a>
           </div>
         </div>
-
       </div>
     </section>
 
-    <section id="cv" aria-labelledby="cv-title">
-      <h2 id="cv-title" class="section-title">Formación</h2>
-
-      <p class="section-desc">Formación académica de base, certificaciones analíticas y desarrollo profesional.</p>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-role">Profesorado y Licenciatura en Historia</div>
-          <div class="timeline-org">Universidad Nacional de San Juan (UNSJ)</div>
-          <div class="timeline-status">En curso · Avanzado — 4 materias para profesorado / 10 para licenciatura</div>
-          <p class="timeline-desc">Foco en historia regional, minería, historia económica y relaciones internacionales.</p>
+    <!-- 05 · Voluntariados -->
+    <section id="voluntariado" class="band band--alt" aria-labelledby="voluntariado-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 · Comunidad</span>
+          <h2 id="voluntariado-title" class="section-title">Voluntariados</h2>
+          <p class="section-desc">Participación en iniciativas locales de innovación, ciencia y comunidad.</p>
         </div>
 
-        <div class="timeline-item">
-          <div class="timeline-role">Certificación Profesional en Análisis de Datos</div>
-          <div class="timeline-org">Google / Coursera — Beca Fundación Compromiso</div>
-          <div class="timeline-status">En curso</div>
-          <p class="timeline-desc">Estadística descriptiva, SQL, hojas de cálculo avanzadas, limpieza y visualización de datos.</p>
-        </div>
+        <div class="grid grid--single">
+          <article class="card reveal" aria-label="NASA Space Apps Challenge San Juan">
+            <div class="card-header">
+              <h3 class="card-title">NASA Space Apps Challenge San Juan</h3>
+              <span class="card-meta">Organización &amp; Vinculación</span>
+            </div>
 
-        <div class="timeline-item">
-          <div class="timeline-role">Community Manager y Publicidad</div>
-          <div class="timeline-org">Coderhouse</div>
-          <div class="timeline-status">Finalizado</div>
-          <p class="timeline-desc">Manejo de redes sociales, Meta Ads, Google Ads.</p>
-        </div>
-      </div>
-    </section>
+            <p class="card-text">
+              Participación como voluntario en la organización local del hackatón global de innovación de la NASA en las áreas de Medios, RRHH y Comunidad.
+            </p>
 
-    <section id="voluntariado" aria-labelledby="voluntariado-title">
-      <h2 id="voluntariado-title" class="section-title">Voluntariados</h2>
-      <p class="section-desc"></p>
-
-      <div class="grid">
-        <div class="card" role="article" aria-label="NASA Space Apps Challenge San Juan">
-          <div class="card-header">
-            <span class="card-title">NASA Space Apps Challenge San Juan</span>
-            <span class="card-meta">Organización &amp; Vinculación</span>
-          </div>
-
-          <p class="card-text">Participación como voluntario en la organización local del hackatón global de innovación de la NASA en las áreas de Medios, RRHH y Comunidad.</p>
-
-          <div class="tags">
-            <span class="tag">Recursos Humanos</span>
-            <span class="tag">Comunidad</span>
-            <span class="tag">Medios</span>
-          </div>
+            <div class="tags">
+              <span class="tag">Recursos Humanos</span>
+              <span class="tag">Comunidad</span>
+              <span class="tag">Medios</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="contacto" aria-labelledby="contacto-title">
-      <h2 id="contacto-title" class="section-title">Contacto</h2>
-      <p class="section-desc">Canales de vinculación profesional y repositorios.</p>
+    <!-- 06 · Contacto -->
+    <section id="contacto" class="band" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 · Redes &amp; Contacto</span>
+          <h2 id="contacto-title" class="section-title">Contacto</h2>
+          <p class="section-desc">Canales de vinculación profesional, publicaciones y repositorios.</p>
+        </div>
 
-      <div class="contact-links" role="navigation" aria-label="Enlaces de contacto">
-        <a href="https://www.linkedin.com/in/matiassansoc" target="_blank" rel="noopener noreferrer" class="contact-btn">LinkedIn →</a>
+        <div class="contact-grid" role="navigation" aria-label="Enlaces de contacto">
+          <a href="https://www.linkedin.com/in/matiassansoc" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+            <div class="contact-card-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+              <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-handle">/in/matiassansoc</div>
+            </div>
+          </a>
 
-        <a href="https://github.com/matiassanso" target="_blank" rel="noopener noreferrer" class="contact-btn">GitHub →</a>
+          <a href="https://github.com/matiassanso" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+            <div class="contact-card-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+              <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-handle">@matiassanso</div>
+            </div>
+          </a>
 
-        <a href="mailto:matysanso98@gmail.com" class="contact-btn">Email →</a>
+          <a href="mailto:matysanso98@gmail.com" class="contact-card reveal">
+            <div class="contact-card-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-handle">matysanso98@gmail.com</div>
+            </div>
+          </a>
 
-        <a href="https://substack.com/@matiassanso" target="_blank" rel="noopener noreferrer" class="contact-btn">Substack →</a>
+          <a href="https://substack.com/@matiassanso" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+            <div class="contact-card-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16"/>
+                <path d="M4 9h16"/>
+                <path d="M4 14h16v7l-8-4.5L4 21z"/>
+              </svg>
+              <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Substack</div>
+              <div class="contact-handle">@matiassanso</div>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
-
-    <footer>
-      <p>&copy; 2026 Matías Sansó</p>
-    </footer>
   </main>
 
-  <!-- Minimal mobile nav toggle script (accessible) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Matías Sansó · San Juan, Argentina</p>
+      <a href="#sobre-mi" class="back-to-top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Accessible mobile nav + theme toggle (follows system preference by default) -->
   <script>
-    (function(){
+    (function () {
       const btn = document.getElementById('navToggle');
       const links = document.getElementById('navLinks');
 
-      btn.addEventListener('click', function(){
+      function closeMenu() {
+        links.classList.remove('mobile-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function () {
         const expanded = this.getAttribute('aria-expanded') === 'true';
         this.setAttribute('aria-expanded', String(!expanded));
         links.classList.toggle('mobile-open');
       });
 
-      document.addEventListener('click', function(e){
+      links.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', function (e) {
         if (!links.contains(e.target) && !btn.contains(e.target)) {
-          links.classList.remove('mobile-open');
-          btn.setAttribute('aria-expanded', 'false');
+          closeMenu();
         }
       });
 
-      document.addEventListener('keydown', function(e){
-        if (e.key === 'Escape') {
-          links.classList.remove('mobile-open');
-          btn.setAttribute('aria-expanded', 'false');
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && links.classList.contains('mobile-open')) {
+          closeMenu();
           btn.focus();
+        }
+      });
+
+      // Two-state color-scheme toggle (System default + literal opposite override)
+      const themeBtn = document.getElementById('themeToggle');
+      const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function getStoredScheme() {
+        try {
+          const v = localStorage.getItem('color-scheme');
+          return v === 'light' || v === 'dark' ? v : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function applyScheme(value) {
+        schemeMeta.content = value || 'light dark';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        const systemScheme = darkMedia.matches ? 'dark' : 'light';
+        const currentScheme = getStoredScheme() || systemScheme;
+        const targetScheme = currentScheme === 'dark' ? 'light' : 'dark';
+
+        if (targetScheme === systemScheme) {
+          try { localStorage.removeItem('color-scheme'); } catch (_) {}
+          applyScheme(null);
+        } else {
+          try { localStorage.setItem('color-scheme', targetScheme); } catch (_) {}
+          applyScheme(targetScheme);
+        }
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'color-scheme') {
+          applyScheme(getStoredScheme());
         }
       });
     })();
   </script>
 
-  <!-- Structured data (minimal) -->
+  <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -222,9 +552,8 @@
       "https://github.com/matiassanso",
       "https://substack.com/@matiassanso"
     ],
-    "jobTitle": "Historia · Data Analytics · Geopolítica"
+    "jobTitle": "Historia · Data Analytics · Geopolítica · Recursos Estratégicos"
   }
   </script>
-
 </body>
 </html>
